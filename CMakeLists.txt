@@ -9,15 +9,13 @@ include(Dependencies)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_library(
-    amg
-    STATIC
-    src/csr.cpp
-    src/dense.cpp
-    src/assemble.cpp
-    src/amg_setup.cpp
-    src/io.cpp
+file(
+    GLOB SOURCES
+    CONFIGURE_DEPENDS
+    "${CMAKE_SOURCE_DIR}/src/*.cpp"
+    "${CMAKE_SOURCE_DIR}/include/*.hpp"
 )
+add_library(amg STATIC ${SOURCES})
 target_include_directories(amg PUBLIC include)
 
 add_executable(amg_solve src/main.cpp)
