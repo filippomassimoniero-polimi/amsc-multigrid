@@ -13,10 +13,12 @@ set(DOXYGEN_EXTRACT_ALL YES)
 set(DOXYGEN_JAVADOC_AUTOBRIEF YES)
 set(DOXYGEN_USE_MDFILE_AS_MAINPAGE ${PROJECT_SOURCE_DIR}/README.md)
 set(DOXYGEN_GENERATE_LATEX NO)
-set(DOXYGEN_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/docs/api)  # git-ignored
+set(DOXYGEN_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/docs/api) # git-ignored
 
-doxygen_add_docs(docs
+doxygen_add_docs(
+    docs
     ${PROJECT_SOURCE_DIR}/include
     ${PROJECT_SOURCE_DIR}/src
     ${PROJECT_SOURCE_DIR}/README.md
-    COMMENT "Generating documentation with Doxygen")
+    COMMENT "Generating documentation with Doxygen"
+)
