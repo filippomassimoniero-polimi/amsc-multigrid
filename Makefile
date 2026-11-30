@@ -36,4 +36,4 @@ format check-format docs: build/CMakeCache.txt
 	cmake --build build --target $@
 
 clean:
-	rm -rf build build-debug build-release
+	rm -rf build build-debug build-release docs/api

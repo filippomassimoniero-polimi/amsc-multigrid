@@ -19,6 +19,7 @@ file(
 )
 list(FILTER SOURCES EXCLUDE REGEX ".*/src/main\\.cpp$")
 add_library(amg STATIC ${SOURCES})
+set_target_properties(amg PROPERTIES LINKER_LANGUAGE CXX)
 target_include_directories(amg PUBLIC include)
 
 add_executable(amg_solve src/main.cpp)
