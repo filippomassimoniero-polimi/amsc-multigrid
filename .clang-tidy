@@ -32,7 +32,7 @@ Checks: >
   -bugprone-implicit-widening-of-multiplication-result,
   -performance-avoid-endl
 
-HeaderFilterRegex: '(^|/)(src|include|tests)/'
+HeaderFilterRegex: '(^|/)(src|include|tests|bench)/'
 SystemHeaders: false
 FormatStyle: file
 InheritParentConfig: false

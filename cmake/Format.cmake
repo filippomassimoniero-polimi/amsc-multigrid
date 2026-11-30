@@ -14,6 +14,7 @@ if(CLANG_FORMAT_EXE)
         ${PROJECT_SOURCE_DIR}/src/*.cpp
         ${PROJECT_SOURCE_DIR}/tests/*.hpp
         ${PROJECT_SOURCE_DIR}/tests/*.cpp
+        ${PROJECT_SOURCE_DIR}/bench/*.cpp
     )
 
     add_custom_target(
