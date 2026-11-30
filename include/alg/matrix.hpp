@@ -2,12 +2,8 @@
 
 #include "common.hpp"
 
+#include <span>
 #include <vector>
-/* TODO
- * Define kernel functions (like norm, matrix mul, dot etc) location.
- * - inside Matrix class?
- * - imperative style?
- */
 
 namespace alg {
 /**
@@ -59,7 +55,7 @@ class Matrix {
      * @return The assembled matrix.
      * @throws std::out_of_range if a triplet lies outside `rows x cols`.
      */
-    static Matrix from_triplets(std::vector<Triplet> const& trips);
+    static Matrix from_triplets(Index rows, Index cols, std::span<Triplet const> trips);
 
     /**
      * @brief Builds the identity matrix (square).
@@ -166,14 +162,14 @@ class Matrix {
     /// @brief Matrix sum. @throws std::invalid_argument if dimensions differ.
     friend Matrix operator+(Matrix lhs, Matrix const& rhs) {
         lhs += rhs;
-        return rhs;
+        return lhs;
     }
 
     /// @brief Matrix difference. @throws std::invalid_argument if dimensions differ.
     friend Matrix operator-(Matrix lhs, Matrix const& rhs) {
         lhs -= rhs;
         return lhs;
-    };
+    }
 
     /// @brief Negation.
     friend Matrix operator-(Matrix m) noexcept {
@@ -238,12 +234,6 @@ class Matrix {
      * Element access: operator() binary-searches the column indices of the
      * row, O(log k) for k entries in that row. coeff_ref() refuses entries
      * outside the pattern because inserting into CSR costs O(nnz).
-     *
-     * Equality: coeff_ref() can store an explicit zero, so the arrays are
-     * not guaranteed canonical and operator== cannot simply compare them;
-     * it must treat stored zeros and missing entries as equal.
-     *
-     * norm2(): power iteration on A^T A.
      *
      * Parallelization: to be chosen per operation (e.g. an execution policy
      * argument) rather than by templating the type, so that matrices with
