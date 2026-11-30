@@ -3,12 +3,12 @@
 #include "matrix.hpp"
 
 namespace alg {
-    /* To be decided, on one hand one may use std::vector but
-     * it have not algebra related method. With a custom vector
-     * we may be able to make optimization when mult with matrices.
-     */
-    class Vector : public Matrix {};
-}
+/* To be decided, on one hand one may use std::vector but
+ * it have not algebra related method. With a custom vector
+ * we may be able to make optimization when mult with matrices.
+ */
+class Vector : public Matrix {};
+} // namespace alg
 
 /*
     CSR
